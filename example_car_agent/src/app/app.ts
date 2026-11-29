@@ -12,8 +12,8 @@ import type { AIChatHistoryMessage } from '../rn/aichat/index';
 import { normalizeTextForSpeech, splitCompletedSentences } from '../rn/aichat/index';
 import { DID_NOT_CATCH, isBareDone, isNoiseFragment } from '../rn/aichat/fragments';
 import { REMOTE_ANSWERS_ONLINE } from '../rn/aichat/remote';
-import { CAR_TOOL_NAMES, carTools, noteCarUserText } from '../rn/car/carTools';
-import { beginCarTurn, carAck, carTurnActions, composeCarSpeech, pendingOfferCalls } from '../rn/car/speechComposer';
+import { CAR_TOOL_NAMES, carTools, carUserText, noteCarUserText } from '../rn/car/carTools';
+import { beginCarTurn, carAck, carTurnActions, composeCarSpeech, pendingOfferCalls, spokenModelQuestion } from '../rn/car/speechComposer';
 import { carTurnInput, noteCarReply, noteCarSpoken } from '../rn/car/followUp';
 import { basicMessage, normalizeYesNo } from '../rn/car/basicLanguage';
 import { getCarState, onCarChange, resetCar } from '../rn/car/CarState';
@@ -599,7 +599,9 @@ async function runTurn(userText: string) {
             const toSay = flush ? [...completed, remainder].filter((s) => s.trim()) : completed;
             pending = flush ? '' : remainder;
             for (const raw of toSay) {
-                const sentence = checkAgentSentences && !appComposed.has(raw.trim()) && isBareDone(raw) ? didNotCatch() : raw;
+                const sentence = checkAgentSentences && !appComposed.has(raw.trim()) && isBareDone(raw) ? didNotCatch()
+                    // the model's "How many levels?" said as the real question (speech only; the history keeps the model's text)
+                    : (checkAgentSentences && spokenModelQuestion(raw, carUserText(), language)) || raw;
                 const text = normalizeTextForSpeech(sentence);   // no markdown read aloud
                 if (text) speakChain = speakChain.then(() => (epoch === replyEpoch ? say(text) : undefined)).catch(() => {});
             }
