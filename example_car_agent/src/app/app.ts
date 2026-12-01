@@ -10,7 +10,7 @@ import { downloadLanguagePack, isLanguagePackReady, languagePackFilePath, langua
 import { LocalLLMProvider } from '../rn/aichat/provider';
 import type { AIChatHistoryMessage } from '../rn/aichat/index';
 import { normalizeTextForSpeech, splitCompletedSentences } from '../rn/aichat/index';
-import { DID_NOT_CATCH, isBareDone, isNoiseFragment } from '../rn/aichat/fragments';
+import { DID_NOT_CATCH, fixMisheardCommand, isBareDone, isNoiseFragment } from '../rn/aichat/fragments';
 import { REMOTE_ANSWERS_ONLINE } from '../rn/aichat/remote';
 import { CAR_TOOL_NAMES, carTools, carUserText, noteCarUserText } from '../rn/car/carTools';
 import { beginCarTurn, carAck, carTurnActions, composeCarSpeech, pendingOfferCalls, spokenModelQuestion } from '../rn/car/speechComposer';
@@ -577,6 +577,8 @@ async function runTurn(userText: string) {
     const epoch = ++replyEpoch;      // a stopped reply (interrupt, stop word, tap) bumps it: its sentences are dropped
     spokenThisTurn = '';
     const language = state.language ?? 'en';
+    // "Said the temperature to 23" (speech recognition's "Set"): read as the command it is (as the React Native app)
+    userText = fixMisheardCommand(userText, language);
     resetTranscript();
     addBubble('user', userText);
     const bubble = addBubble('agent', '…');
