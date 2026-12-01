@@ -20,7 +20,7 @@
     "@capacitor/core": "8.5.1",
     "@capacitor/ios": "8.5.1",
     "capacitor-speech": "^0.1.1",
-    "capacitor-voice2voice": "^0.1.2",
+    "capacitor-voice2voice": "^0.1.3",
     "capacitor-wake-word": "^0.2.4",
     "tweetnacl": "1.0.3"
   },
