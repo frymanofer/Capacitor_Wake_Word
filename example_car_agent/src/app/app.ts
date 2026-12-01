@@ -349,7 +349,7 @@ function warmUpModel() {
     (async () => {
         const selected = await getSelectedModel();
         const wording = selected.toolWording ?? 'v1';
-        await provider.setExternalTools(carTools(LOCAL_LLM_CAR_TOOLS, wording), undefined, (tool) => !CAR_TOOL_NAMES.has(tool.name));
+        await provider.setExternalTools(carTools(LOCAL_LLM_CAR_TOOLS, wording, selected.carToolsExtra ?? []), undefined, (tool) => !CAR_TOOL_NAMES.has(tool.name));
         await provider.warmUp(
             [],
             (fraction: number) => updateModelStatus(`Downloading the agent ${Math.round(fraction * 100)}%`),
