@@ -1,5 +1,6 @@
 {
   "appId": "io.davoice.wakeword.capacitor.example",
   "appName": "Capacitor Wake Word Example",
-  "webDir": "www"
+  "webDir": "www",
+  "loggingBehavior": "none"
 }
