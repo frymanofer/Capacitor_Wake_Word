@@ -101,8 +101,9 @@ export async function disableDuckingAndCleanup() { await W().disableDuckingAndCl
 export async function hasIOSMicPermissions() { return (await W().checkPermissions({})).microphone === 'granted'; }
 export async function requestIOSMicPermissions(_waitTimeout?: number) { return (await W().requestPermissions({})).microphone === 'granted'; }
 export async function hasIOSSpeechRecognitionPermissions() { return (window as any).DaVoiceSpeech.hasIOSSpeechRecognitionPermissions(); }
-export async function requestIOSSpeechRecognitionPermissions(waitTimeout = 30000) {
-    return (window as any).DaVoiceSpeech.requestIOSSpeechRecognitionPermissions(waitTimeout);
+// A permission prompt waits for the user's answer: no timeout (0), whatever the caller passes (2026-12-08; was 30 s)
+export async function requestIOSSpeechRecognitionPermissions(_waitTimeout?: number) {
+    return (window as any).DaVoiceSpeech.requestIOSSpeechRecognitionPermissions(0);
 }
 
 // ---------- speaker verification ----------

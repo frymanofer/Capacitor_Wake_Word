@@ -98,7 +98,8 @@ export async function startApp(element: HTMLElement) {
     state.settings = await loadConversationSettings();
     conversation.update(state.settings);
     if (state.settings.interrupt) void applyConversationAudio(state.settings);
-    const perms = await Speech.requestPermissions();
+    // 0 = wait for the user's answer: a permission prompt never times out (the plugin's default was 30 s; 2026-12-08)
+    const perms = await Speech.requestPermissions(0);
     if (perms.microphone !== 'granted') {
         screen(`<h1>Microphone needed</h1><p>The car agent listens for your voice. Allow the microphone in Settings and restart the app.</p>`, '', false);
         return;
